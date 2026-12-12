@@ -1,1 +1,4 @@
-/backend/tests/__pycache__/
+__pycache__/
+/backend/tests/test.db
+/frontend/build/
+/frontend/node_modules/

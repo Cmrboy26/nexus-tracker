@@ -2,6 +2,7 @@ from fastapi import FastAPI
 import routers.root
 import routers.tracking
 import routers.user
+import routers.note
 from fastapi.middleware.cors import CORSMiddleware
 
 import logging
@@ -27,6 +28,7 @@ def create_api():
     app.include_router(routers.root.router)
     app.include_router(routers.tracking.router)
     app.include_router(routers.user.router)
+    app.include_router(routers.note.router)
     
     logger.info("API created and routers included")
     return app

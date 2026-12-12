@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth0 } from '@auth0/auth0-react';
 import  { Sections,Section, SectionTitle, SectionDropdown, closeSectionDropdown } from "~/components/Sections";
+import { IconSection } from "~/components/IconSection";
+import { NotesSection } from "~/components/NotesSection";
 import { useAuthFetch } from "~/hooks/useAuthFetch";
 import { useProfile } from "~/hooks/useProfile";
 import { TabBar } from "~/components/TabBar";
@@ -21,32 +23,6 @@ export function meta() {
 
 function formatTime(time: Date) {
   return time.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
-}
-
-export function IconSection({ children, image, iconColor }: { children: React.ReactNode, image: string, iconColor?: string }) {
-  return (
-    <Section>
-      <div className="grid grid-cols-2 gap-4 grid-cols-[50px_1fr]">
-        <div>
-          {iconColor ? (
-            <span
-              role="img"
-              aria-label="Overview"
-              className={`block w-12 h-12 bg-current [mask-position:center] [mask-size:contain] [mask-repeat:no-repeat] ${iconColor}`}
-              style={{ maskImage: `url("${image}")` }}
-            />
-          ) : (
-            <img
-              src={image}
-              alt="Overview"
-              className="w-12 h-12 dark:invert"
-            />
-          )}
-        </div>
-        {children}
-      </div>
-    </Section>
-  );
 }
 
 export function DrinkBuilder({ drink, onChange, onSubmit }: { drink: Drink | null, onChange: (drink: Drink | null) => void, onSubmit: (event: React.MouseEvent<HTMLButtonElement>, drink: Drink) => void }) {
@@ -386,6 +362,7 @@ export default function Home() {
               }
             </SectionDropdown>
         </IconSection>
+        <NotesSection />
       </Sections>
     </>
   );

@@ -106,6 +106,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Note */
+        post: operations["create_note_notes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/notes/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Today Notes */
+        get: operations["get_today_notes_notes_today_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -121,10 +155,29 @@ export interface components {
             /** Unit */
             unit?: ("cups" | "ml" | "oz") | null;
         };
+        /** DrinkEntry */
+        DrinkEntry: {
+            drink: components["schemas"]["Drink"];
+            /**
+             * Time
+             * Format: date-time
+             */
+            time: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** MealEntry */
+        MealEntry: {
+            /** Name */
+            name: string;
+            /**
+             * Period
+             * @enum {string}
+             */
+            period: "am" | "mid" | "pm";
         };
         /** MealSuggestions */
         MealSuggestions: {
@@ -135,12 +188,59 @@ export interface components {
             /** Pm */
             pm: string[];
         };
+        /** MoodEntry */
+        MoodEntry: {
+            /** Ratings */
+            ratings: {
+                [key: string]: number;
+            };
+            /** Labels */
+            labels: string[];
+            /**
+             * Time
+             * Format: date-time
+             */
+            time: string;
+        };
+        /** Note */
+        Note: {
+            /** Id */
+            id: number;
+            /** User Id */
+            user_id: string;
+            /** Content */
+            content: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** NoteCreate */
+        NoteCreate: {
+            /** Content */
+            content: string;
+        };
         /** ProfileUpdate */
         ProfileUpdate: {
             /** Display Name */
             display_name?: string | null;
             /** Birthday */
             birthday?: string | null;
+        };
+        /** TrackingLog */
+        TrackingLog: {
+            /**
+             * Date
+             * Format: date-time
+             */
+            date: string;
+            /** Mood */
+            mood: components["schemas"]["MoodEntry"][];
+            /** Meals */
+            meals: components["schemas"]["MealEntry"][];
+            /** Drinks */
+            drinks: components["schemas"]["DrinkEntry"][];
         };
         /** TrackingSuggestions */
         TrackingSuggestions: {
@@ -249,7 +349,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["TrackingLog"];
                 };
             };
             /** @description Validation Error */
@@ -312,6 +412,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    create_note_notes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_today_notes_notes_today_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"][];
                 };
             };
         };

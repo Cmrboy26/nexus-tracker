@@ -1,3 +1,4 @@
+import os
 import sqlite3
 from os import listdir
 from contextlib import closing
@@ -6,8 +7,8 @@ import logging
 
 logger = logging.getLogger("uvicorn.error")
 
-database = "/data/database.db"
-migrations_path = "/migrations"
+database = os.environ.get("DATABASE_PATH", "/data/database.db")
+migrations_path = os.environ.get("MIGRATIONS_PATH", "/migrations")
 tracked_path = "/tracked"
 untracked_path = "/untracked"
 
